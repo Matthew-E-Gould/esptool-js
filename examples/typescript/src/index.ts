@@ -3,13 +3,13 @@ const consoleBaudrates = document.getElementById("consoleBaudrates") as HTMLSele
 const reconnectDelay = document.getElementById("reconnectDelay") as HTMLInputElement;
 const maxRetriesInput = document.getElementById("maxRetries") as HTMLInputElement;
 const connectButton = document.getElementById("connectButton") as HTMLButtonElement;
-const traceButton = document.getElementById("copyTraceButton") as HTMLButtonElement;
-const disconnectButton = document.getElementById("disconnectButton") as HTMLButtonElement;
+// const traceButton = document.getElementById("copyTraceButton") as HTMLButtonElement;
+// const disconnectButton = document.getElementById("disconnectButton") as HTMLButtonElement;
 const resetButton = document.getElementById("resetButton") as HTMLButtonElement;
 const consoleStartButton = document.getElementById("consoleStartButton") as HTMLButtonElement;
 const consoleStopButton = document.getElementById("consoleStopButton") as HTMLButtonElement;
-const eraseButton = document.getElementById("eraseButton") as HTMLButtonElement;
-const addFileButton = document.getElementById("addFile") as HTMLButtonElement;
+// const eraseButton = document.getElementById("eraseButton") as HTMLButtonElement;
+// const addFileButton = document.getElementById("addFile") as HTMLButtonElement;
 const programButton = document.getElementById("programButton");
 const filesDiv = document.getElementById("files");
 const terminal = document.getElementById("terminal");
@@ -58,9 +58,9 @@ let transport: Transport;
 let chip: string = null;
 let esploader: ESPLoader;
 
-disconnectButton.style.display = "none";
-traceButton.style.display = "none";
-eraseButton.style.display = "none";
+// disconnectButton.style.display = "none";
+// traceButton.style.display = "none";
+// eraseButton.style.display = "none";
 consoleStopButton.style.display = "none";
 resetButton.style.display = "none";
 filesDiv.style.display = "none";
@@ -104,9 +104,13 @@ const espLoaderTerminal = {
     term.clear();
   },
   writeLine(data) {
+    console.log("writeLine")
+    console.log(data)
     term.writeln(data);
   },
   write(data) {
+    console.log("write")
+    console.log(data)
     term.write(data);
   },
 };
@@ -186,7 +190,7 @@ connectButton.onclick = async () => {
     } as LoaderOptions;
     esploader = new ESPLoader(flashOptions);
 
-    traceButton.style.display = "initial";
+    // traceButton.style.display = "initial";
     chip = await esploader.main();
 
     // Populate flash dropdowns based on chip's supported values
@@ -201,8 +205,8 @@ connectButton.onclick = async () => {
     lblConnTo.style.display = "block";
     baudrates.style.display = "none";
     connectButton.style.display = "none";
-    disconnectButton.style.display = "initial";
-    eraseButton.style.display = "initial";
+    // disconnectButton.style.display = "initial";
+    // eraseButton.style.display = "initial";
     filesDiv.style.display = "initial";
     flashMode.style.display = "initial";
     flashFreq.style.display = "initial";
@@ -218,11 +222,11 @@ connectButton.onclick = async () => {
   }
 };
 
-traceButton.onclick = async () => {
-  if (transport) {
-    transport.returnTrace();
-  }
-};
+// traceButton.onclick = async () => {
+//   if (transport) {
+//     transport.returnTrace();
+//   }
+// };
 
 resetButton.onclick = async () => {
   if (transport) {
@@ -232,20 +236,64 @@ resetButton.onclick = async () => {
   }
 };
 
-eraseButton.onclick = async () => {
-  eraseButton.disabled = true;
-  try {
-    await esploader.eraseFlash();
-  } catch (e) {
-    // eslint-disable-next-line no-console
-    console.error(e);
-    term.writeln(`Error: ${e.message}`);
-  } finally {
-    eraseButton.disabled = false;
-  }
-};
+// eraseButton.onclick = async () => {
+//   eraseButton.disabled = true;
+//   try {
+//     await esploader.eraseFlash();
+//   } catch (e) {
+//     // eslint-disable-next-line no-console
+//     console.error(e);
+//     term.writeln(`Error: ${e.message}`);
+//   } finally {
+//     eraseButton.disabled = false;
+//   }
+// };
 
-addFileButton.onclick = () => {
+// addFileButton.onclick = () => {
+//   const rowCount = table.rows.length;
+//   const row = table.insertRow(rowCount);
+
+//   //Column 1 - Offset
+//   const cell1 = row.insertCell(0);
+//   const element1 = document.createElement("input");
+//   element1.type = "text";
+//   element1.id = "offset" + rowCount;
+//   element1.value = "0x0000";
+//   cell1.appendChild(element1);
+
+//   // Column 2 - File selector
+//   const cell2 = row.insertCell(1);
+//   const element2 = document.createElement("input");
+//   element2.type = "file";
+//   element2.id = "selectFile" + rowCount;
+//   element2.name = "selected_File" + rowCount;
+//   element2.addEventListener("change", handleFileSelect, false);
+//   cell2.appendChild(element2);
+
+//   // Column 3  - Progress
+//   const cell3 = row.insertCell(2);
+//   cell3.classList.add("progress-cell");
+//   cell3.style.display = "none";
+//   cell3.innerHTML = `<progress value="0" max="100"></progress>`;
+
+//   // Column 4  - Remove File
+//   const cell4 = row.insertCell(3);
+//   cell4.classList.add("action-cell");
+//   if (rowCount > 1) {
+//     const element4 = document.createElement("input");
+//     element4.type = "button";
+//     const btnName = "button" + rowCount;
+//     element4.name = btnName;
+//     element4.setAttribute("class", "btn");
+//     element4.setAttribute("value", "Remove"); // or element1.value = "button";
+//     element4.onclick = function () {
+//       removeRow(row);
+//     };
+//     cell4.appendChild(element4);
+//   }
+// };
+
+function setupFile() {
   const rowCount = table.rows.length;
   const row = table.insertRow(rowCount);
 
@@ -254,7 +302,7 @@ addFileButton.onclick = () => {
   const element1 = document.createElement("input");
   element1.type = "text";
   element1.id = "offset" + rowCount;
-  element1.value = "0x1000";
+  element1.value = "0x0000";
   cell1.appendChild(element1);
 
   // Column 2 - File selector
@@ -314,29 +362,29 @@ function cleanUp() {
   chip = null;
 }
 
-disconnectButton.onclick = async () => {
-  if (transport) await transport.disconnect();
+// disconnectButton.onclick = async () => {
+//   if (transport) await transport.disconnect();
 
-  term.reset();
-  lblBaudrate.style.display = "initial";
-  baudrates.style.display = "initial";
-  consoleBaudrates.style.display = "initial";
-  connectButton.style.display = "initial";
-  disconnectButton.style.display = "none";
-  traceButton.style.display = "none";
-  eraseButton.style.display = "none";
-  lblConnTo.style.display = "none";
-  filesDiv.style.display = "none";
-  flashMode.style.display = "none";
-  flashFreq.style.display = "none";
-  flashSize.style.display = "none";
-  lblFlashMode.style.display = "none";
-  lblFlashFreq.style.display = "none";
-  lblFlashSize.style.display = "none";
-  alertDiv.style.display = "none";
-  consoleDiv.style.display = "initial";
-  cleanUp();
-};
+//   term.reset();
+//   lblBaudrate.style.display = "initial";
+//   baudrates.style.display = "initial";
+//   consoleBaudrates.style.display = "initial";
+//   connectButton.style.display = "initial";
+//   disconnectButton.style.display = "none";
+//   traceButton.style.display = "none";
+//   eraseButton.style.display = "none";
+//   lblConnTo.style.display = "none";
+//   filesDiv.style.display = "none";
+//   flashMode.style.display = "none";
+//   flashFreq.style.display = "none";
+//   flashSize.style.display = "none";
+//   lblFlashMode.style.display = "none";
+//   lblFlashFreq.style.display = "none";
+//   lblFlashSize.style.display = "none";
+//   alertDiv.style.display = "none";
+//   consoleDiv.style.display = "initial";
+//   cleanUp();
+// };
 
 let isConsoleClosed = false;
 let isReconnecting = false;
@@ -595,4 +643,5 @@ programButton.onclick = async () => {
   }
 };
 
-addFileButton.onclick(this);
+// addFileButton.onclick(this);
+setupFile();

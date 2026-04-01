@@ -11,7 +11,11 @@
     "genDocs:root": "cd ../.. && npm run genDocs",
     "parcel:dev": "cross-env PARCEL_WORKERS=0 parcel src/index.html",
     "parcel:build": "cross-env PARCEL_WORKERS=0 parcel build src/index.html --no-optimize --public-url ./",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "inline": "posthtml dist/index.html -o dist/index.inlined.html",
+    "parcel:testBuild": "parcel build src/index.html --no-optimize --no-scope-hoist --public-url ./",
+    "buildInline": "npm-run-all clean genDocs parcel:build && posthtml dist/index.html -o dist/index.inlined.html",
+    "build:file": "node build.js"
   },
   "parcelIgnore": [
     "./docs/.+"
@@ -21,9 +25,13 @@
   "devDependencies": {
     "@types/w3c-web-usb": "^1.0.10",
     "cross-env": "^7.0.3",
+    "esbuild": "^0.27.4",
     "npm-run-all": "^4.1.5",
     "parcel": "^2.8.3",
     "parcel-resolver-ignore": "^2.1.5",
+    "posthtml": "^0.16.7",
+    "posthtml-cli": "^0.10.0",
+    "posthtml-inline-assets": "^3.1.0",
     "shx": "^0.3.4",
     "typescript": "^4.9.4",
     "web-serial-polyfill": "^1.0.15"
