@@ -14,7 +14,7 @@ const programButton = document.getElementById("programButton");
 const filesDiv = document.getElementById("files");
 const terminal = document.getElementById("terminal");
 const programDiv = document.getElementById("program");
-const consoleDiv = document.getElementById("console");
+// const consoleDiv = document.getElementById("console");
 const lblBaudrate = document.getElementById("lblBaudrate");
 const lblConsoleBaudrate = document.getElementById("lblConsoleBaudrate");
 const lblConsoleFor = document.getElementById("lblConsoleFor");
@@ -28,7 +28,7 @@ const lblFlashMode = document.getElementById("lblFlashMode");
 const lblFlashFreq = document.getElementById("lblFlashFreq");
 const lblFlashSize = document.getElementById("lblFlashSize");
 
-const debugLogging = document.getElementById("debugLogging") as HTMLInputElement;
+// const debugLogging = document.getElementById("debugLogging") as HTMLInputElement;
 
 // This is a frontend example of Esptool-JS using local bundle file
 // To optimize use a CDN hosted version like
@@ -104,13 +104,13 @@ const espLoaderTerminal = {
     term.clear();
   },
   writeLine(data) {
-    console.log("writeLine")
-    console.log(data)
+    // console.log("writeLine")
+    // console.log(data)
     term.writeln(data);
   },
   write(data) {
-    console.log("write")
-    console.log(data)
+    // console.log("write")
+    // console.log(data)
     term.write(data);
   },
 };
@@ -186,7 +186,7 @@ connectButton.onclick = async () => {
       transport,
       baudrate: parseInt(baudrates.value),
       terminal: espLoaderTerminal,
-      debugLogging: debugLogging.checked,
+      debugLogging: false, // debugLogging.checked,
     } as LoaderOptions;
     esploader = new ESPLoader(flashOptions);
 
@@ -214,7 +214,7 @@ connectButton.onclick = async () => {
     lblFlashMode.style.display = "initial";
     lblFlashFreq.style.display = "initial";
     lblFlashSize.style.display = "initial";
-    consoleDiv.style.display = "none";
+    // consoleDiv.style.display = "none";
   } catch (e) {
     // eslint-disable-next-line no-console
     console.error(e);
@@ -299,11 +299,17 @@ function setupFile() {
 
   //Column 1 - Offset
   const cell1 = row.insertCell(0);
-  const element1 = document.createElement("input");
-  element1.type = "text";
-  element1.id = "offset" + rowCount;
-  element1.value = "0x0000";
-  cell1.appendChild(element1);
+  // const element1 = document.createElement("input");
+  // element1.type = "text";
+  // element1.id = "offset" + rowCount;
+  // element1.value = "0x0000";
+  // element1.disabled = true
+  // cell1.appendChild(element1);
+
+  const element2Txt = document.createElement("p");
+  element2Txt.id = "selectFileText" + rowCount;
+  element2Txt.innerHTML = "0x0000"
+  cell1.appendChild(element2Txt);
 
   // Column 2 - File selector
   const cell2 = row.insertCell(1);
@@ -563,7 +569,8 @@ function validateProgramInputs() {
 
     //offset fields checks
     const offSetObj = row.cells[0].childNodes[0];
-    offset = parseInt(offSetObj.value);
+    // offset = parseInt(offSetObj.value); // old
+    offset = parseInt("0x0000"); // todo edit this
 
     // Non-numeric or blank offset
     if (Number.isNaN(offset)) return "Offset field in row " + index + " is not a valid address!";
